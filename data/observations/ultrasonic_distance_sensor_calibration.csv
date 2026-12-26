@@ -1,0 +1,8 @@
+observation_id,distance_cm,output_voltage_V
+ultrasonic_distance_sensor-C01,10,0.13
+ultrasonic_distance_sensor-C02,20,0.15
+ultrasonic_distance_sensor-C03,30,0.21
+ultrasonic_distance_sensor-C04,40,0.29
+ultrasonic_distance_sensor-C05,50,0.37
+ultrasonic_distance_sensor-C06,60,0.45
+ultrasonic_distance_sensor-C07,70,0.53

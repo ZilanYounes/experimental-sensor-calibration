@@ -1,0 +1,6 @@
+observation_id,beam_position_cm,output_voltage_V
+piezoresistive_sensor-C01,-1.0,2.69
+piezoresistive_sensor-C02,-0.5,2.50
+piezoresistive_sensor-C03,0.0,2.33
+piezoresistive_sensor-C04,0.5,2.14
+piezoresistive_sensor-C05,1.0,1.96

@@ -1,0 +1,6 @@
+observation_id,reference_value,output_voltage_V,physical_unit,vi_prediction,vi_residual,vi_absolute_residual,vi_signed_residual_over_reference,ols_prediction,ols_residual,ols_absolute_residual,quality_flag
+piezoresistive_sensor-C01,-1.0,2.69,cm,-1.0175,0.0175,0.0175,-0.0175,-1.00525172039,0.00525172039116,0.00525172039116,none
+piezoresistive_sensor-C02,-0.5,2.50,cm,-0.4950,-0.0050,0.0050,0.010,-0.483399734396,-0.0166002656042,0.0166002656042,none
+piezoresistive_sensor-C03,0.0,2.33,cm,-0.0275,0.0275,0.0275,,-0.0164795363999,0.0164795363999,0.0164795363999,none
+piezoresistive_sensor-C04,0.5,2.14,cm,0.4950,0.0050,0.0050,0.010,0.505372449596,-0.00537244959556,0.00537244959556,none
+piezoresistive_sensor-C05,1.0,1.96,cm,0.9900,0.0100,0.0100,0.010,0.999758541591,0.000241458408789,0.000241458408789,none

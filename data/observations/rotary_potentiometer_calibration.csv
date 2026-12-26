@@ -1,0 +1,8 @@
+observation_id,angle_deg,output_voltage_V
+rotary_potentiometer-C01,0,1.06
+rotary_potentiometer-C02,30,1.60
+rotary_potentiometer-C03,60,2.19
+rotary_potentiometer-C04,90,2.79
+rotary_potentiometer-C05,120,3.32
+rotary_potentiometer-C06,150,3.89
+rotary_potentiometer-C07,180,4.11

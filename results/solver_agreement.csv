@@ -1,0 +1,16 @@
+sensor,sample,method,physical_unit,slope,intercept,slope_delta,intercept_delta
+rotary_potentiometer,all,closed_form,deg,56.03398741632429,-61.77205734478693,0.0,0.0
+rotary_potentiometer,all,numpy_lstsq,deg,56.03398741632431,-61.772057344787015,2.1316282072803006e-14,-8.526512829121202e-14
+rotary_potentiometer,all,scipy_linregress,deg,56.03398741632429,-61.77205734478693,0.0,0.0
+rotary_potentiometer,ols_without_180_sensitivity,closed_form,deg,52.72263463117105,-55.48852071214836,0.0,0.0
+rotary_potentiometer,ols_without_180_sensitivity,numpy_lstsq,deg,52.72263463117106,-55.48852071214837,1.4210854715202004e-14,-1.4210854715202004e-14
+rotary_potentiometer,ols_without_180_sensitivity,scipy_linregress,deg,52.722634631171054,-55.48852071214836,7.105427357601002e-15,0.0
+ultrasonic_distance_sensor,all,closed_form,cm,140.22894521668027,-2.6696647587898497,0.0,0.0
+ultrasonic_distance_sensor,all,numpy_lstsq,cm,140.22894521668024,-2.669664758789807,-2.842170943040401e-14,4.263256414560601e-14
+ultrasonic_distance_sensor,all,scipy_linregress,cm,140.2289452166803,-2.669664758789864,2.842170943040401e-14,-1.4210854715202004e-14
+ultrasonic_distance_sensor,ols_20_to_70_sensitivity,closed_form,cm,129.3929712460064,1.8690095846645391,0.0,0.0
+ultrasonic_distance_sensor,ols_20_to_70_sensitivity,numpy_lstsq,cm,129.39297124600648,1.8690095846645178,8.526512829121202e-14,-2.1316282072803006e-14
+ultrasonic_distance_sensor,ols_20_to_70_sensitivity,scipy_linregress,cm,129.39297124600637,1.8690095846645463,-2.842170943040401e-14,7.105427357601002e-15
+piezoresistive_sensor,all,closed_form,cm,-2.7465893999758544,6.3830737655438865,0.0,0.0
+piezoresistive_sensor,all,numpy_lstsq,cm,-2.746589399975854,6.383073765543885,4.440892098500626e-16,-1.7763568394002505e-15
+piezoresistive_sensor,all,scipy_linregress,cm,-2.7465893999758544,6.3830737655438865,0.0,0.0

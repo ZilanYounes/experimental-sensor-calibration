@@ -1,0 +1,207 @@
+report_location,result_source,row_key,field,source_value,independent_value,displayed_value,status
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,n,7,7,7,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,slope,56.0,56,56.000,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,intercept,-61.8,-61.8,-61.800,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,r_squared,0.9912635555555556,0.99126355555555555555555555555555555555555555555556,0.991264,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,rmse,5.608136945546176,5.6081369455461766567739985047382948521478198531836,5.6081,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,mae,4.531428571428571,4.5314285714285714285714285714285714285714285714286,4.5314,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,sse,220.15839999999992,220.1584,220.158400,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,sst,25200.0,25200,25200.000000,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,inverse_sensitivity,0.017857142857142856,0.017857142857142857142857142857142857142857142857143,0.017857,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,mean_residual,0.11999999999999236,0.12,0.120000,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/recorded_vi,max_abs_residual,11.639999999999986,11.64,11.640000,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/ols_all,n,7,7,7,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/ols_all,slope,56.03398741632429,56.033987416324302582813801821472692274542477087943,56.034,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/ols_all,intercept,-61.77205734478693,-61.77205734478696813859281179073174936076076651248,-61.772,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/ols_all,r_squared,0.9912679202459276,0.99126792024592754331025368460367167523773953515098,0.991268,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/ols_all,rmse,5.606735869885506,5.6067358698855115662041725380322711346473886381353,5.6067,match
+Table 2; Results,results/calibration_metrics.csv,rotary_potentiometer/ols_all,mae,4.561736350241527,4.5617363502415359800368562973786061096084941863101,4.5617,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/ols_all,sse,220.0484098026255,220.04840980262590858160714798747378400896371419533,220.048410,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/ols_all,sst,25200.0,25200,25200.000000,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/ols_all,inverse_sensitivity,0.0178463116067423,0.017846311606742293148753444850349291802858424661924,0.017846,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/ols_all,mean_residual,-2.0301221021717147E-15,-7E-48,-0.000000,match
+Results; supporting metric audit,results/calibration_metrics.csv,rotary_potentiometer/ols_all,max_abs_residual,11.472369063694089,11.47236906369408452322808630447898411239118568103,11.472369,match
+Section 5,results/calibration_metrics.csv,rotary_potentiometer/ols_all,inverse_sensitivity,0.0178463116067423,0.017846311606742293148753444850349291802858424661924,0.017846,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,restricted_slope,52.72263463117105,52.722634631171055070570477796117961709226681731117,52.723,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,restricted_intercept,-55.48852071214836,-55.48852071214836129966193254539195523033603728451,-55.489,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,slope_change_pct,-5.9095433643698705,-5.9095433643698820051863554111656531070664302498258,-5.91,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,restricted_fit_r_squared,0.9997215766729673,0.99972157667296733948100782182924630250543165073004,0.999722,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,full_fit_rmse,5.606735869885506,5.6067358698855115662041725380322711346473886381353,5.6067,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,restricted_fit_rmse,0.8549042247297244,0.85490422472972600368270472937663548553329717624386,0.8549,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,full_model_on_retained_rmse,3.8391222492695802,3.8391222492695910283951495823228539132106357740283,3.8391,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,restricted_model_on_full_rmse,7.149110664849134,7.1491106648491262334536371972830353524826760855438,7.1491,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,omitted_prediction,161.20150762196465,161.20150762196467504038273119665286739458562463038,161.202,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,rotary_potentiometer,omitted_residual,18.79849237803535,18.79849237803532495961726880334713260541437536962,18.798,match
+Sections 5.2–5.3,results/influence.csv,rotary_potentiometer-C07,leverage,0.3897186629126326,0.38971866291263251644784095153273766771051799925303,0.390,match
+Sections 5.2–5.3,results/influence.csv,rotary_potentiometer-C07,cooks_distance,1.5646565386307516,1.5646565386307468266004982416838961703298622836385,1.565,match
+Sections 5.2–5.3,results/influence.csv,rotary_potentiometer-C07,full_residual,11.472369063694089,11.47236906369408452322808630447898411239118568103,11.472,match
+Table 4; Figure 4,results/validation_observations.csv,rotary_potentiometer-V01,signed_error,2.3,2.3,2.3,match
+Table 4; Figure 4,results/validation_observations.csv,rotary_potentiometer-V01,absolute_error,2.3,2.3,2.3,match
+Table 4,results/validation_observations.csv,rotary_potentiometer-V01,absolute_relative_error_pct,3.8333333333333286,3.8333333333333333333333333333333333333333333333333,3.83,match
+Table 4; Figure 4,results/validation_observations.csv,rotary_potentiometer-V02,signed_error,1.6,1.6,1.6,match
+Table 4; Figure 4,results/validation_observations.csv,rotary_potentiometer-V02,absolute_error,1.6,1.6,1.6,match
+Table 4,results/validation_observations.csv,rotary_potentiometer-V02,absolute_relative_error_pct,1.3333333333333286,1.3333333333333333333333333333333333333333333333333,1.33,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,n,7,7,7,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,slope,132.0,132,132.000,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,intercept,0.838,0.838,0.838,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,r_squared,0.9757037614285714,0.97570376142857142857142857142857142857142857142857,0.975704,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,rmse,3.117450148530275,3.1174501485302741840584808476450640820152614776622,3.1175,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,mae,1.7597142857142873,1.7597142857142857142857142857142857142857142857143,1.7597,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,sse,68.02946800000004,68.029468,68.029468,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,sst,2800.0,2800,2800.000000,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,inverse_sensitivity,0.007575757575757576,0.0075757575757575757575757575757575757575757575757576,0.007576,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,mean_residual,-1.0037142857142851,-1.0037142857142857142857142857142857142857142857143,-1.003714,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/recorded_vi,max_abs_residual,7.998000000000001,7.998,7.998000,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,n,7,7,7,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,slope,140.22894521668027,140.22894521668029435813573180703188879803761242845,140.229,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,intercept,-2.6696647587898497,-2.669664758789860997547015535568274734260016353228,-2.670,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,r_squared,0.9816026165167621,0.98160261651676206050695012264922322158626328699918,0.981603,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,rmse,2.7127390942173526,2.7127390942173513412662731609456547735393992183502,2.7127,match
+Table 2; Results,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,mae,2.184324261184441,2.1843242611844410699684616283144492465833430673983,2.1843,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,sse,51.51267375306629,51.512673753066230580539656582174979558462796402287,51.512674,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,sst,2800.0,2800,2800.000000,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,inverse_sensitivity,0.007131195335276969,0.0071311953352769679300291545189504373177842565597670,0.007131,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,mean_residual,-4.0602442043434294E-15,0E-48,0.000000,match
+Results; supporting metric audit,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,max_abs_residual,5.560098119378587,5.560098119378577269010629599345870809484873262470,5.560098,match
+Section 5,results/calibration_metrics.csv,ultrasonic_distance_sensor/ols_all,inverse_sensitivity,0.007131195335276969,0.0071311953352769679300291545189504373177842565597670,0.007131,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,restricted_slope,129.3929712460064,129.39297124600638977635782747603833865814696485623,129.393,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,restricted_intercept,1.8690095846645391,1.869009584664536741214057507987220447284345047924,1.869,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,slope_change_pct,-7.727344703285221,-7.7273447032852392440317067036764500414497154407146,-7.73,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,restricted_fit_r_squared,0.9981743496120493,0.99817434961204929256047466910086718393427658603378,0.998174,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,full_fit_rmse,2.7127390942173526,2.7127390942173513412662731609456547735393992183502,2.7127,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,restricted_fit_rmse,0.7297132060969517,0.72971320609694989256652946192654150843053776839999,0.7297,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,full_model_on_retained_rmse,1.8528348845282545,1.8528348845282570985548976926476538167025320109079,1.8528,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,restricted_model_on_full_rmse,3.3533065558553408,3.3533065558553396951343011079941043333448430537738,3.3533,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,omitted_prediction,18.69009584664537,18.690095846645367412140575079872204472843450479234,18.690,match
+Table 3; Sections 5.2–5.3,results/sensitivity_analysis.csv,ultrasonic_distance_sensor,omitted_residual,-8.69009584664537,-8.690095846645367412140575079872204472843450479234,-8.690,match
+Sections 5.2–5.3,results/influence.csv,ultrasonic_distance_sensor-C01,leverage,0.36017988552739155,0.36017988552739165985282093213409648405560098119377,0.360,match
+Sections 5.2–5.3,results/influence.csv,ultrasonic_distance_sensor-C01,cooks_distance,1.3200625335484344,1.3200625335484321490098827828109539671360247256708,1.320,match
+Sections 5.2–5.3,results/influence.csv,ultrasonic_distance_sensor-C01,full_residual,-5.560098119378587,-5.560098119378577269010629599345870809484873262470,-5.560,match
+Table 4; Figure 4,results/validation_observations.csv,ultrasonic_distance_sensor-V01,signed_error,-0.1,-0.1,-0.1,match
+Table 4; Figure 4,results/validation_observations.csv,ultrasonic_distance_sensor-V01,absolute_error,0.1,0.1,0.1,match
+Table 4,results/validation_observations.csv,ultrasonic_distance_sensor-V01,absolute_relative_error_pct,0.16666666666666904,0.16666666666666666666666666666666666666666666666667,0.17,match
+Table 4; Figure 4,results/validation_observations.csv,ultrasonic_distance_sensor-V02,signed_error,-0.5,-0.5,-0.5,match
+Table 4; Figure 4,results/validation_observations.csv,ultrasonic_distance_sensor-V02,absolute_error,0.5,0.5,0.5,match
+Table 4,results/validation_observations.csv,ultrasonic_distance_sensor-V02,absolute_relative_error_pct,1.0,1.0,1.00,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,n,5,5,5,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,slope,-2.75,-2.75,-2.750,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,intercept,6.38,6.38,6.380,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,r_squared,0.9995149999999999,0.999515,0.999515,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,rmse,0.015572411502397732,0.015572411502397436967108539868367253393135491078664,0.0156,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,mae,0.013000000000000256,0.0130,0.0130,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,sse,0.001212500000000046,0.00121250,0.001212,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,sst,2.5,2.50,2.500000,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,inverse_sensitivity,-0.36363636363636365,-0.36363636363636363636363636363636363636363636363636,-0.363636,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,mean_residual,0.011000000000000298,0.0110,0.011000,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/recorded_vi,max_abs_residual,0.027500000000000746,0.0275,0.027500,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,n,5,5,5,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,slope,-2.7465893999758544,-2.7465893999758541591210913920077266690812507545575,-2.747,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,intercept,6.3830737655438865,6.3830737655438850657974163950259567789448267535916,6.383,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,r_squared,0.9997585415912109,0.99975854159121091392007726669081250754557527465894,0.999759,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,rmse,0.010987684214362315,0.010987684214362143742495597102874543436045929751029,0.0110,match
+Table 2; Results,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,mae,0.008789086079922548,0.0087890860799227333091874924544247253410600024146,0.0088,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,sse,0.0006036460219727341,0.00060364602197271519980683327296873113606181335264997,0.000604,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,sst,2.5,2.50,2.500000,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,inverse_sensitivity,-0.3640879120879121,-0.36408791208791208791208791208791208791208791208792,-0.364088,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,mean_residual,-8.881784197001252E-16,4E-50,0.000000,match
+Results; supporting metric audit,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,max_abs_residual,0.016600265604250986,0.0166002656042496679946879150066401062416998671978,0.016600,match
+Section 5,results/calibration_metrics.csv,piezoresistive_sensor/ols_all,inverse_sensitivity,-0.3640879120879121,-0.36408791208791208791208791208791208791208791208792,-0.364088,match
+Table 4; Figure 4,results/validation_observations.csv,piezoresistive_sensor-V01,signed_error,0.0,0.0,0.0,match
+Table 4; Figure 4,results/validation_observations.csv,piezoresistive_sensor-V01,absolute_error,0.0,0.0,0.0,match
+Table 4,results/validation_observations.csv,piezoresistive_sensor-V01,absolute_relative_error_pct,0.0,0,0.00,match
+Table 4; Figure 4,results/validation_observations.csv,piezoresistive_sensor-V02,signed_error,0.0,0.0,0.0,match
+Table 4; Figure 4,results/validation_observations.csv,piezoresistive_sensor-V02,absolute_error,0.0,0.0,0.0,match
+Table 4,results/validation_observations.csv,piezoresistive_sensor-V02,absolute_relative_error_pct,0.0,0,0.00,match
+Section 5.4,results/sonar_rounding_check.csv,all_7,mean_voltage_V,0.30428571428571427,0.30428571428571428571428571428571428571428571428571,0.304286,match
+Section 5.4,results/sonar_rounding_check.csv,all_7,mean_reference_cm,40.0,40,40,match
+Section 5.4,results/sonar_rounding_check.csv,all_7,mean_residual_cm,-1.0037142857142851,-1.003714285714285714285714285714285714285714285714,-1.003714,match
+Section 5.4,results/sonar_rounding_check.csv,all_7,maximum_rounding_change_cm,0.8151428571428572,0.81514285714285714285714285714285714285714285714286,0.815143,match
+Section 5.4,results/sonar_rounding_check.csv,all_7,margin_cm,0.18857142857142795,0.18857142857142857142857142857142857142857142857114,0.188571,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C01/recorded_vi,residual,2.4399999999999977,2.440,2.440000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C02/recorded_vi,residual,2.1999999999999886,2.200,2.200000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C03/recorded_vi,residual,-0.8400000000000034,-0.840,-0.840000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C04/recorded_vi,residual,-4.440000000000012,-4.440,-4.440000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C05/recorded_vi,residual,-4.11999999999999,-4.120,-4.120000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C06/recorded_vi,residual,-6.0400000000000205,-6.040,-6.040000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C07/recorded_vi,residual,11.639999999999986,11.640,11.640000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C01/ols_all,residual,2.3760306834831795,2.3760306834831826,2.376031,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C02/ols_all,residual,2.117677478668071,2.1176774786680660,2.117677,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C03/ols_all,residual,-0.9423750969632607,-0.9423750969632651,-0.942375,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C04/ols_all,residual,-4.56276754675784,-4.5627675467578391,-4.562768,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C05/ols_all,residual,-4.260780877409701,-4.2607808774097128,-4.260781,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C06/ols_all,residual,-6.200153704714552,-6.2001537047145581,-6.200154,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C07/ols_all,residual,11.472369063694089,11.4723690636940981,11.472369,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C01/ols_without_180_sensitivity,residual,-0.3974719968929534,-0.3974719968929530,-0.397472,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C02/ols_without_180_sensitivity,residual,1.1323053022746734,1.1323053022746800,1.132305,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C03/ols_without_180_sensitivity,residual,0.025950869883772043,0.0259508698837605,0.025951,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C04/ols_without_180_sensitivity,residual,-1.6076299088188648,-1.6076299088188695,-1.607630,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C05/ols_without_180_sensitivity,residual,0.4493737366604762,0.4493737366604740,0.449374,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C06/ols_without_180_sensitivity,residual,0.39747199689298895,0.3974719968929755,0.397472,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C01/recorded_vi_without_180_evaluation,residual,2.4399999999999977,2.440,2.440000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C02/recorded_vi_without_180_evaluation,residual,2.1999999999999886,2.200,2.200000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C03/recorded_vi_without_180_evaluation,residual,-0.8400000000000034,-0.840,-0.840000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C04/recorded_vi_without_180_evaluation,residual,-4.440000000000012,-4.440,-4.440000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C05/recorded_vi_without_180_evaluation,residual,-4.11999999999999,-4.120,-4.120000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C06/recorded_vi_without_180_evaluation,residual,-6.0400000000000205,-6.040,-6.040000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C01/ols_all_on_retained_sample,residual,2.3760306834831795,2.3760306834831826,2.376031,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C02/ols_all_on_retained_sample,residual,2.117677478668071,2.1176774786680660,2.117677,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C03/ols_all_on_retained_sample,residual,-0.9423750969632607,-0.9423750969632651,-0.942375,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C04/ols_all_on_retained_sample,residual,-4.56276754675784,-4.5627675467578391,-4.562768,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C05/ols_all_on_retained_sample,residual,-4.260780877409701,-4.2607808774097128,-4.260781,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C06/ols_all_on_retained_sample,residual,-6.200153704714552,-6.2001537047145581,-6.200154,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C01/restricted_ols_on_full_sample,residual,-0.3974719968929534,-0.3974719968929530,-0.397472,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C02/restricted_ols_on_full_sample,residual,1.1323053022746734,1.1323053022746800,1.132305,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C03/restricted_ols_on_full_sample,residual,0.025950869883772043,0.0259508698837605,0.025951,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C04/restricted_ols_on_full_sample,residual,-1.6076299088188648,-1.6076299088188695,-1.607630,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C05/restricted_ols_on_full_sample,residual,0.4493737366604762,0.4493737366604740,0.449374,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C06/restricted_ols_on_full_sample,residual,0.39747199689298895,0.3974719968929755,0.397472,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,rotary_potentiometer-C07/restricted_ols_on_full_sample,residual,18.79849237803535,18.7984923780353445,18.798492,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C01/recorded_vi,residual,-7.998000000000001,-7.998,-7.998000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C02/recorded_vi,residual,-0.6380000000000017,-0.638,-0.638000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C03/recorded_vi,residual,1.4420000000000002,1.442,1.442000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C04/recorded_vi,residual,0.882000000000005,0.882,0.882000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C05/recorded_vi,residual,0.32200000000000273,0.322,0.322000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C06/recorded_vi,residual,-0.23799999999999955,-0.238,-0.238000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C07/recorded_vi,residual,-0.7980000000000018,-0.798,-0.798000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C01/ols_all,residual,-5.560098119378587,-5.5600981193785854,-5.560098,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C02/ols_all,residual,1.63532297628781,1.6353229762878092,1.635323,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C03/ols_all,residual,3.2215862632869943,3.2215862632869930,3.221586,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C04/ols_all,residual,2.0032706459525755,2.0032706459525714,2.003271,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C05/ols_all,residual,0.7849550286181497,0.7849550286181498,0.784955,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C06/ols_all,residual,-0.43336058871627614,-0.4333605887162718,-0.433361,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C07/ols_all,residual,-1.6516762060506949,-1.6516762060506934,-1.651676,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C02/ols_20_to_70_sensitivity,residual,-1.2779552715654994,-1.2779552715654991,-1.277955,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C03/ols_20_to_70_sensitivity,residual,0.9584664536741201,0.9584664536741169,0.958466,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C04/ols_20_to_70_sensitivity,residual,0.6070287539936103,0.6070287539936049,0.607029,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C05/ols_20_to_70_sensitivity,residual,0.2555910543130935,0.2555910543130929,0.255591,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C06/ols_20_to_70_sensitivity,residual,-0.09584664536741627,-0.0958466453674191,-0.095847,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C07/ols_20_to_70_sensitivity,residual,-0.44728434504793313,-0.4472843450479311,-0.447284,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C02/recorded_vi_20_to_70_evaluation,residual,-0.6380000000000017,-0.638,-0.638000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C03/recorded_vi_20_to_70_evaluation,residual,1.4420000000000002,1.442,1.442000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C04/recorded_vi_20_to_70_evaluation,residual,0.882000000000005,0.882,0.882000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C05/recorded_vi_20_to_70_evaluation,residual,0.32200000000000273,0.322,0.322000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C06/recorded_vi_20_to_70_evaluation,residual,-0.23799999999999955,-0.238,-0.238000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C07/recorded_vi_20_to_70_evaluation,residual,-0.7980000000000018,-0.798,-0.798000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C02/ols_all_on_retained_sample,residual,1.63532297628781,1.6353229762878092,1.635323,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C03/ols_all_on_retained_sample,residual,3.2215862632869943,3.2215862632869930,3.221586,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C04/ols_all_on_retained_sample,residual,2.0032706459525755,2.0032706459525714,2.003271,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C05/ols_all_on_retained_sample,residual,0.7849550286181497,0.7849550286181498,0.784955,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C06/ols_all_on_retained_sample,residual,-0.43336058871627614,-0.4333605887162718,-0.433361,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C07/ols_all_on_retained_sample,residual,-1.6516762060506949,-1.6516762060506934,-1.651676,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C01/restricted_ols_on_full_sample,residual,-8.69009584664537,-8.6900958466453711,-8.690096,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C02/restricted_ols_on_full_sample,residual,-1.2779552715654994,-1.2779552715654991,-1.277955,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C03/restricted_ols_on_full_sample,residual,0.9584664536741201,0.9584664536741169,0.958466,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C04/restricted_ols_on_full_sample,residual,0.6070287539936103,0.6070287539936049,0.607029,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C05/restricted_ols_on_full_sample,residual,0.2555910543130935,0.2555910543130929,0.255591,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C06/restricted_ols_on_full_sample,residual,-0.09584664536741627,-0.0958466453674191,-0.095847,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,ultrasonic_distance_sensor-C07/restricted_ols_on_full_sample,residual,-0.44728434504793313,-0.4472843450479311,-0.447284,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C01/recorded_vi,residual,0.01750000000000007,0.0175,0.017500,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C02/recorded_vi,residual,-0.004999999999999893,-0.0050,-0.005000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C03/recorded_vi,residual,0.027500000000000746,0.0275,0.027500,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C04/recorded_vi,residual,0.005000000000000782,0.0050,0.005000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C05/recorded_vi,residual,0.009999999999999787,0.0100,0.010000,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C01/ols_all,residual,0.005251720391161285,0.005251720391161836,0.005252,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C02/ols_all,residual,-0.016600265604250986,-0.016600265604250500,-0.016600,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C03/ols_all,residual,0.016479536399854666,0.016479536399854252,0.016480,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C04/ols_all,residual,-0.005372449595557605,-0.005372449595558084,-0.005372,match
+Figure 2; underlying pointwise residuals,results/calibration_residuals.csv,piezoresistive_sensor-C05/ols_all,residual,0.0002414584087881977,0.000241458408788124,0.000241,match

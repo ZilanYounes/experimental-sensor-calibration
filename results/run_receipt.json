@@ -1,0 +1,22 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "phase1_archive_sha256": "b1389a1599ec98c5fc19467f5eedd2397955b147512ae181e439c03e690e5a8b",
+  "candidate_data_manifest_sha256": "0fb4e16b3779d9a158a43345726b82388e956f1521f0429636fcc02d230bf2a7",
+  "verified_manifest_records": 16,
+  "output_rows": {
+    "calibration_metrics": 14,
+    "calibration_residuals": 88,
+    "solver_agreement": 15,
+    "influence": 19,
+    "sensitivity_analysis": 2,
+    "validation_observations": 6,
+    "validation_metrics": 3,
+    "sensitivity_values": 8,
+    "phase1_reconciliation": 276,
+    "sonar_rounding_check": 1
+  },
+  "numerical_reconciliation": "all matched"
+}

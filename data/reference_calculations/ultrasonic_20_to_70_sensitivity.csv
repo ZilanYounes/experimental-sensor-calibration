@@ -1,0 +1,7 @@
+observation_id,reference_value,output_voltage_V,physical_unit,ols_subset_prediction,ols_subset_residual,vi_prediction,vi_residual
+ultrasonic_distance_sensor-C02,20,0.15,cm,21.2779552716,-1.27795527157,20.638,-0.638
+ultrasonic_distance_sensor-C03,30,0.21,cm,29.0415335463,0.958466453674,28.558,1.442
+ultrasonic_distance_sensor-C04,40,0.29,cm,39.3929712460,0.607028753994,39.118,0.882
+ultrasonic_distance_sensor-C05,50,0.37,cm,49.7444089457,0.255591054313,49.678,0.322
+ultrasonic_distance_sensor-C06,60,0.45,cm,60.0958466454,-0.0958466453674,60.238,-0.238
+ultrasonic_distance_sensor-C07,70,0.53,cm,70.4472843450,-0.447284345048,70.798,-0.798

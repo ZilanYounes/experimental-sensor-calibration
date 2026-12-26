@@ -1,0 +1,2 @@
+sample,mean_voltage_V,mean_reference_cm,mean_residual_cm,maximum_rounding_change_cm,margin_cm,conventional_rounding_sufficient,assumption
+all_7,0.30428571428571427,40.0,-1.0037142857142851,0.8151428571428572,0.18857142857142795,False,fixed nominal positions; intercept OLS; nearest rounding

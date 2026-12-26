@@ -1,0 +1,9 @@
+sensor,model,signal_stage,sensitivity_V_per_physical_unit,physical_unit
+rotary_potentiometer,recorded_vi,recorded_output,0.017857142857142856,deg
+rotary_potentiometer,ols_all,recorded_output,0.0178463116067423,deg
+ultrasonic_distance_sensor,recorded_vi,recorded_output,0.007575757575757576,cm
+ultrasonic_distance_sensor,recorded_vi,pre_amplifier_assuming_nominal_gain_2,0.003787878787878788,cm
+ultrasonic_distance_sensor,ols_all,recorded_output,0.007131195335276969,cm
+ultrasonic_distance_sensor,ols_all,pre_amplifier_assuming_nominal_gain_2,0.0035655976676384846,cm
+piezoresistive_sensor,recorded_vi,recorded_output,-0.36363636363636365,cm
+piezoresistive_sensor,ols_all,recorded_output,-0.3640879120879121,cm

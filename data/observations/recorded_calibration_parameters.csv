@@ -1,0 +1,4 @@
+sensor,physical_unit,vi_slope_physical_unit_per_V,vi_intercept_physical_unit,evidence_status
+rotary_potentiometer,deg,56,-61.8,transcription_only
+ultrasonic_distance_sensor,cm,132,0.838,photographed_transcription
+piezoresistive_sensor,cm,-2.75,6.38,photographed_transcription

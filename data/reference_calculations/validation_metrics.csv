@@ -1,0 +1,4 @@
+sensor,n,physical_unit,mean_signed_error,mae,rmse,max_absolute_error
+rotary_potentiometer,2,deg,1.95,1.95,1.98116127562,2.3
+ultrasonic_distance_sensor,2,cm,-0.3,0.3,0.360555127546,0.5
+piezoresistive_sensor,2,cm,0.0,0.0,0.0,0.0

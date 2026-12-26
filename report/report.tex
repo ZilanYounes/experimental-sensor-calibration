@@ -1,0 +1,290 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,graphicx,booktabs,array,geometry,xcolor,fancyhdr,microtype,caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\geometry{a4paper,left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=13pt,headsep=6mm,footskip=11mm}
+\definecolor{navy}{HTML}{183C55}
+\definecolor{ink}{HTML}{26323A}
+\definecolor{muted}{HTML}{62717B}
+\color{ink}
+\hypersetup{pdftitle={Experimental Sensor Characterisation and Statistical Modelling},pdfauthor={Zilan Younes},pdfsubject={Undergraduate coursework and computational re-analysis}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.10}
+\raggedbottom
+\titleformat{\section}{\sffamily\bfseries\color{navy}\fontsize{15}{18}\selectfont}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{navy}\fontsize{11.2}{14}\selectfont}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=period,hypcap=false,justification=raggedright,singlelinecheck=false,skip=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{muted}EXPERIMENTAL SENSOR CHARACTERISATION}
+\fancyhead[R]{\sffamily\scriptsize\color{muted}COMPUTATIONAL RE-ANALYSIS}
+\fancyfoot[L]{\sffamily\scriptsize\color{muted}Zilan Younes \enspace | \enspace December 2026}
+\fancyfoot[R]{\sffamily\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{6pt}
+\newcommand{\degunit}{\ensuremath{{}^{\circ}}}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\volt}{\,\mathrm{V}}
+\newcommand{\figasset}[2][1]{\includegraphics[width=#1\linewidth]{../figures/#2.pdf}}
+\newcommand{\note}[1]{\par\vspace{2pt}{\small\color{muted}\raggedright #1\par}}
+\input{generated/numbers.tex}
+\begin{document}
+\thispagestyle{fancy}
+\vspace*{1mm}
+{\sffamily\bfseries\color{navy}\fontsize{9}{12}\selectfont TECHNICAL REPORT \enspace / \enspace COMPUTATIONAL RE-ANALYSIS}\par
+\vspace{4pt}
+{\color{navy}\bfseries\fontsize{25}{29}\selectfont Experimental Sensor Characterisation\par
+\vspace{1pt} \& Statistical Modelling\par}
+\vspace{4pt}
+{\sffamily\bfseries\large Zilan Younes}\par
+{\sffamily\small Cyprus University of Technology \ $\cdot$ \ Mechanical Engineering and Materials Science\par
+26 December 2026}
+\vspace{5pt}
+{\color{navy}\hrule height .7pt}
+\vspace{6pt}
+{\sffamily\bfseries\color{navy} Abstract}\par
+Three sensor calibration datasets from an undergraduate laboratory exercise are re-analysed using an inverse linear calibration model and ordinary least squares (OLS). The audited dataset contains 19 voltage--reference pairs and six separately recorded indication checks. Analytical regression, NumPy least squares and SciPy cross-verification agree within floating-point tolerance. Deleting the rotary potentiometer's 180\degunit\ observation changes its fitted slope by \RotSlopeChange\%; restricting the ultrasonic fit to the six observations within the documented nominal range changes its slope by \SonSlopeChange\%. These are sensitivity analyses, not evidence of improved predictive accuracy. The recorded ultrasonic LabVIEW coefficients do not reproduce the all-observation OLS solution under the stated rounding assumptions. The piezoresistive chain exhibits a negative slope and high in-sample coefficient of determination, but sparse records and unavailable uncertainty and zeroing data limit its interpretation. The contribution is a provenance-preserving computational re-analysis, with explicit model-specific diagnostics, automated numerical checks and reproducible figures.
+
+\section{Introduction}
+A calibration function maps an instrument's electrical response to an estimate of a physical quantity. Its usefulness depends not only on goodness of fit but also on the validity of the reference values, operating conditions, uncertainty and behaviour beyond the fitted observations. A linear transfer function offers a transparent baseline for investigating these issues when only a small, static dataset is available.
+
+The original MEM 222 laboratory exercise, performed on 20 October 2026, involved a rotary potentiometer, an ultrasonic distance sensor and a piezoresistive beam sensor [1,2]. The present report is a subsequent computational extension of that coursework, not a new experiment or a peer-reviewed study. It separates the originally recorded LabVIEW calibration functions from independently fitted models, quantifies the influence of specific observations and assesses what the later indication checks can support.
+
+\section{Experimental methodology and data provenance}
+\subsection{Apparatus and procedure}
+The supplied laboratory report identifies the NI ELVIS III educational instrumentation platform and Quanser Mechatronic Sensors Board [1]. LabVIEW virtual instruments (VIs) provide signal acquisition, display and calibration functions prescribed by the laboratory protocol [2]. The prescribed workflow is to set nominal physical reference positions, record the corresponding output voltages, establish a transfer function, and compare later displayed indications with nominal references.
+
+The rotary potentiometer relates shaft angle to electrical output through a movable contact on its resistive track. The ultrasonic sensor estimates target distance from reflected acoustic waves; the protocol describes a conditioned output channel. The piezoresistive sensor uses a strain-sensitive resistive element in a beam measurement chain: the recorded reference is beam displacement, not strain. The actual acquisition configuration and exact hardware model identifiers are unavailable.
+
+\newpage
+\subsection{Record structure and evidential status}
+Table~\ref{tab:data} summarises the calibration records. All 19 nominal-reference and handwritten voltage pairs were transcribed from photographed worksheets in the original report [1, pp.~24--26] and matched against the report tables and companion workbook [3]. Decimal-place conventions were preserved; no measurements were replaced, interpolated or discarded. The reference positions are nominal settings, not independently traceable measurements.
+
+\begin{center}
+\captionof{table}{Audited data structure and recorded decimal places.}\label{tab:data}
+\small
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Sensor & Calibration & Later checks & Nominal setpoints & Recorded voltage \\
+\midrule
+Rotary & 7 & 2 & $0$--$180\degunit$, step $30\degunit$ & 0.01 V \\
+Ultrasonic & 7 & 2 & 10--70 cm, step 10 cm & 0.01 V \\
+Beam & 5 & 2 & $-1.0$--$1.0$ cm, step 0.5 cm & 0.01 V \\
+\bottomrule
+\end{tabular}
+\note{Voltage precision denotes the written decimal increment, not verified instrument resolution. The beam reference is recorded to one decimal place; rotary and ultrasonic calibration references are whole numbers.}
+\end{center}
+
+The coefficients for the ultrasonic and beam VIs are documented in photographed worksheets; the rotary pair is available only in the report and workbook transcriptions. The six later checks are also secondary transcriptions with no supplied corresponding voltage, original handwritten record or timestamps. Their indications have one recorded decimal place. The workbook is corroborating documentation of the same experiment, not an independent experiment.
+
+\section{Mathematical framework}
+\subsection{Inverse calibration and ordinary least squares}
+For each sensor, let $V_i$ denote the recorded output voltage, $q_i$ the nominal physical reference, $u$ its physical unit (degrees or centimetres) and $n$ the number of observations. The linear inverse calibration model is
+\begin{equation}
+\widehat q_i=aV_i+b,\qquad r_i=q_i-\widehat q_i,
+\label{eq:model}
+\end{equation}
+where $a$ has units $u/\mathrm{V}$, $b$ and residual $r_i$ have units $u$. Positive residuals indicate underestimation relative to the nominal reference. The OLS estimates minimise the squared residuals:
+\begin{equation}
+(a,b)=\arg\min_{\alpha,\beta}\sum_{i=1}^{n}(q_i-\alpha V_i-\beta)^2.
+\label{eq:objective}
+\end{equation}
+Setting the partial derivatives with respect to $a$ and $b$ to zero gives $\sum_i V_i r_i=0$ and $\sum_i r_i=0$. Define the sample means $\bar V=n^{-1}\sum_i V_i$ and $\bar q=n^{-1}\sum_i q_i$. The second condition implies $b=\bar q-a\bar V$. Substitution into the first gives the closed-form solution
+\begin{equation}
+a=\frac{S_{Vq}}{S_{VV}},\quad b=\bar q-a\bar V,\quad
+\begin{cases}
+S_{Vq}=\sum_i(V_i-\bar V)(q_i-\bar q),\\
+S_{VV}=\sum_i(V_i-\bar V)^2.
+\end{cases}
+\label{eq:solution}
+\end{equation}
+The objective is strictly convex in both coefficients if $S_{VV}>0$; all three datasets satisfy this condition. Centring avoids the unnecessary explicit inversion of the normal-equation matrix. The mean signed residual is zero for an exact OLS solution with intercept, up to numerical rounding in computation; a fixed recorded VI line need not satisfy this identity.
+
+A descriptive least-squares fit does not require an assumed noise distribution. Interpreting it as a conditional-mean model requires an appropriate functional form and error assumptions, including exogeneity. If recorded voltage is noisy, predictor measurement error can bias the inferred slope. The available records do not justify a formal error distribution or coefficient uncertainty estimate.
+
+\newpage
+\subsection{Model diagnostics and physical sensitivity}
+For any model evaluated on a specified sample, define
+\begin{align}
+\mathrm{SSE}&=\sum_{i=1}^n r_i^2, & 
+\mathrm{SST}&=\sum_{i=1}^n(q_i-\bar q)^2, &
+R^2&=1-\frac{\mathrm{SSE}}{\mathrm{SST}},\label{eq:r2}\\
+\mathrm{RMSE}&=\sqrt{\mathrm{SSE}/n}, &
+\mathrm{MAE}&=\frac{1}{n}\sum_{i=1}^n|r_i|.\label{eq:error}
+\end{align}
+SSE and SST have units $u^2$; $R^2$ is dimensionless and undefined when SST is zero. RMSE and MAE have units $u$. RMSE penalises large residuals more heavily than MAE, and is a descriptive loss rather than the residual standard error. The definition of $R^2$ applies to both fitted and fixed lines and can be negative for a poorly fitting fixed line.
+
+Because the inverse model estimates $\mathrm{d}q/\mathrm{d}V=a$, its algebraic reciprocal sensitivity is
+\begin{equation}
+s=\frac{\mathrm{d}V}{\mathrm{d}q}=\frac{1}{a},\qquad a\ne0,
+\label{eq:sens}
+\end{equation}
+in $\mathrm{V}/u$. This is a signed derivative of the fitted transfer function, not an independent measurement of physical sensitivity. Fitting voltage on nominal reference and then inverting is a different optimisation problem. For a known linear amplifier gain $G$, the upstream equivalent is $s/G$; the protocol's nominal sonar gain of two is not an empirically measured gain [2, p.~4].
+
+\subsection{Influence and exploratory deletion}
+For simple intercept OLS, leverage and the deleted-point residual are
+\begin{equation}
+h_i=\frac{1}{n}+\frac{(V_i-\bar V)^2}{S_{VV}},\qquad
+r_{(i)}=q_i-\widehat q_{(i)}(V_i)=\frac{r_i}{1-h_i},
+\label{eq:loo}
+\end{equation}
+where $\widehat q_{(i)}$ is refitted after omitting observation $i$ and the deletion preserves rank. Leverage describes predictor geometry. Cook's distance,
+\begin{equation}
+D_i=\frac{r_i^2}{2\widehat\sigma^2}\frac{h_i}{(1-h_i)^2},
+\qquad \widehat\sigma^2=\frac{\mathrm{SSE}}{n-2},
+\label{eq:cook}
+\end{equation}
+summarises the change in fitted values under deletion, scaled by the residual mean square for two model parameters. It is undefined when residual variance is zero (or the deleted fit is rank deficient). Neither leverage nor Cook's distance establishes that an observation is erroneous. All primary fits retain every recorded pair.
+
+\section{Computational implementation}
+The Python workflow first verifies SHA-256 file integrity, the pinned source manifest, exact observation identifiers, schemas, units and source precision. Calibration records and later checks remain separate. The closed-form estimator is cross-checked against \texttt{numpy.linalg.lstsq} using a centred design matrix and \texttt{scipy.stats.linregress} [4,5]. Explicit deletion refits are checked against Eq.~\eqref{eq:loo}. Results and figures are generated from the verified records rather than copied as report values.
+
+The historical audit verified all 28 original manifest entries and reconciled 276 prior comparisons within absolute and relative tolerances of $10^{-10}$. Three implementations were compared for each of five fits; the largest absolute slope difference was approximately $2.84\times10^{-14}$ in the respective native slope units. All 33 automated tests passed. A fresh project copy reproduced all ten numerical CSVs byte-for-byte. The Linux workflow used an explicit IPython fallback because the host blocked standard kernel startup. A subsequent Windows run completed the default workflow, including all 33 tests, six notebook cells using a standard Jupyter kernel and 206 independent report comparisons. The distributed 16-file projection preserves measurement strings. Numerical agreement establishes calculation consistency, not empirical validity.
+
+\newpage
+\section{Experimental results and statistical diagnostics}
+\subsection{Full-sample models}
+Table~\ref{tab:models} evaluates both the fixed VI and full-sample OLS functions on the same recorded observations. The VI coefficients retain their recorded precision. Independently fitted coefficients and metrics are rounded for comparison only.
+
+\begin{center}
+\captionof{table}{Calibration coefficients and descriptive fit metrics for the full samples.}\label{tab:models}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Sensor & Model & $n$ & $a$ ($u$/V) & $b$ ($u$) & $R^2$ & RMSE ($u$) & MAE ($u$)\\
+\midrule
+\input{generated/model_rows.tex}
+\end{tabular}
+\note{$u={}^{\circ}$ for rotary; $u=\mathrm{cm}$ for ultrasonic and beam. VI denotes the recorded LabVIEW coefficients. Additional digits are computational, not metrological precision.}
+\end{center}
+
+\begin{center}
+\vspace{-3pt}
+\figasset[.865]{01_calibration}
+\captionof{figure}{Recorded calibration pairs and transfer functions over the observed voltage span. The rotary and beam VI and OLS lines nearly coincide; the ultrasonic lines differ visibly. No extrapolation beyond each observed voltage span is shown.}\label{fig:cal}
+\end{center}
+\begin{center}
+\vspace{-3pt}
+\figasset[.865]{02_residuals}
+\captionof{figure}{Calibration residuals, defined as nominal reference minus fitted or fixed model output. Each panel uses its own physical unit and scale. The positive rotary endpoint residual and negative first ultrasonic residual motivate the sensitivity studies.}\label{fig:res}
+\end{center}
+
+OLS minimises SSE rather than MAE; in particular, the ultrasonic full-sample OLS line has lower RMSE but higher MAE than the recorded VI line. The reciprocal OLS sensitivities are \RotSensitivity\ V/\degunit, \SonSensitivity\ V/cm and \BeamSensitivity\ V/cm, respectively. These describe the recorded output stage, not the underlying resistive or acoustic mechanisms.
+
+\newpage
+\subsection{Rotary potentiometer: endpoint influence}
+The final voltage increment, from 150\degunit\ to 180\degunit, is 0.22 V, smaller than the preceding increments. The 180\degunit\ observation has a full-fit residual of $+\RotResidual\degunit$, leverage \RotLeverage\ and Cook's distance \RotCook. Excluding it changes the slope to \RotRestrictedSlope\ \degunit/V (\RotSlopeChange\%) and the intercept to \RotRestrictedIntercept\degunit. The restricted-fit $R^2$ is \RotRestrictedRtwo. Its prediction at the omitted voltage is \RotOmittedPrediction\degunit, hence a deleted-point residual of $+\RotOmittedResidual\degunit$. This is evidence of strong influence, not proof of a defective reading or mechanical endpoint effect.
+
+\subsection{Ultrasonic sensor: nominal operating range}
+The protocol states a nominal range of 6--254 in (15.24--645.16 cm) [2, pp.~4,9]; the actual sensor model and applicability of this specification have not been independently established. The recorded 10 cm observation at 0.13 V lies below the nominal minimum. The instructions also refer to 18 cm entry and 20 cm placement, and the geometric datum is unclear [2, pp.~14--15]. The measured pair is retained as recorded.
+
+Its full-fit residual is \SonResidual\ cm, leverage \SonLeverage\ and Cook's distance \SonCook. With only the six in-range observations the slope is \SonRestrictedSlope\ cm/V (\SonSlopeChange\%), intercept \SonRestrictedIntercept\ cm and $R^2=\SonRestrictedRtwo$. The extrapolated prediction at the omitted voltage is \SonOmittedPrediction\ cm, giving a residual of \SonOmittedResidual\ cm.
+
+\begin{center}
+\vspace{-3pt}
+\figasset{03_sensitivity}
+\captionof{figure}{Exploratory deletion sensitivity studies (post hoc; no prospective inclusion rules were established). The solid restricted lines span only the retained voltages; crosses show their predictions at the omitted observed voltages. The dotted horizontal line denotes the ultrasonic nominal minimum. Open circles are original observations, not discarded from the primary analysis.}\label{fig:sens}
+\end{center}
+
+\begin{center}
+\captionof{table}{Common-sample RMSE comparison for the exploratory sensitivity studies.}\label{tab:subset}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lr rr rr r@{}}
+\toprule
+& & \multicolumn{2}{c}{All seven ($u$)} & \multicolumn{2}{c}{Retained six ($u$)} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Sensor & $\Delta a$ (\%) & Full & Restricted & Full & Restricted & Omitted $r_{(i)}$ ($u$)\\
+\midrule
+\input{generated/sensitivity_rows.tex}
+\end{tabular}
+\note{Columns identify the evaluation sample, and Full/Restricted the fitted model. The relative slope change is $100(a_{\mathrm{restricted}}-a_{\mathrm{full}})/a_{\mathrm{full}}$.}
+\end{center}
+
+Both restricted fits reduce RMSE on their retained sample but increase RMSE on the complete sample (Table~\ref{tab:subset}). The restricted fits minimise SSE for the retained rows by construction. A changed sample and SST also alter the $R^2$ benchmark. Neither comparison establishes better prediction on new data.
+
+\newpage
+\subsection{Ultrasonic coefficient discrepancy: a conditional rounding test}
+The recorded VI slope and intercept (132 cm/V, 0.838 cm) differ from the all-observation OLS estimates (140.229 cm/V, $-2.670$ cm). For intercept OLS, the exact normal equation is $\bar q=a\bar V+b$. From the seven recorded pairs $\bar V=\SonMeanV\volt$ and $\bar q=\SonMeanReference\cm$, so the VI line has mean signed residual \SonMeanResidual\ cm. Suppose the nominal references are exact and fixed and the displayed voltages and coefficients are nearest-rounded. Write the unrounded quantities as $\bar V+\delta_V$, $a+\delta_a$, $b+\delta_b$, with $|\delta_V|\le0.005$ V, $|\delta_a|\le0.5$ cm/V and $|\delta_b|\le0.0005$ cm. Then
+\begin{align}
+\big|(a+\delta_a)(\bar V+\delta_V)+b+\delta_b-(a\bar V+b)\big|
+&\le |a|\,|\delta_V|+|\bar V|\,|\delta_a|+|\delta_a\delta_V|+|\delta_b|\notag\\
+&\le \SonRoundingBound\cm.\label{eq:round}
+\end{align}
+This bound is smaller than the magnitude of the observed mean residual by \SonRoundingMargin\ cm. Thus conventional rounding alone cannot reconcile the VI coefficients with the intercept OLS condition under these assumptions. The inputs, actual rounding method, datum and VI fitting algorithm are unavailable; the cause remains unresolved.
+
+\subsection{Piezoresistive sensor: slope and apparent linearity}
+The negative slope describes decreasing voltage as the nominal beam displacement increases. The centre reading (2.33 V) does not justify an offset correction without zeroing records. The $R^2$ of 0.999759 and RMSE of 0.0110 cm describe only five points. A conditional voltage rounding half-step of 0.005 V corresponds to 0.01375 cm using the VI slope magnitude: a precision-scale comparison, not an uncertainty estimate.
+
+\subsection{Separately recorded post-calibration checks}
+For indication $q^{\mathrm{ind}}$ and reference $q^{\mathrm{ref}}$, signed error is $E=q^{\mathrm{ind}}-q^{\mathrm{ref}}$ and absolute relative error is $100|E|/|q^{\mathrm{ref}}|$ (undefined at zero). The sign convention is opposite to Eq.~\eqref{eq:model}.
+
+\begin{center}
+\captionof{table}{Later indication checks, transcribed from the report and workbook [1,3].}\label{tab:checks}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Sensor & Reference ($u$) & Indication ($u$) & $E$ ($u$) & $|E|$ ($u$) & Relative ($\%$)\\
+\midrule
+\input{generated/validation_rows.tex}
+\end{tabular}
+\note{Units as in Table~\ref{tab:models}. The beam's two zero errors are agreement at the recorded decimal precision only.}
+\end{center}
+
+\begin{center}
+\vspace{-3pt}
+\figasset[.82]{04_checks}
+\captionof{figure}{Signed indication errors for the two later checks per sensor. Separate panel scales and units preclude direct cross-sensor magnitude comparison. Recorded zero does not establish zero physical error.}\label{fig:checks}
+\end{center}
+
+\newpage
+\section{Discussion and limitations}
+The experiment reveals several limitations relevant to both measurement science and statistical modelling.
+
+\textbf{Sample size and design.} The calibration datasets contain only seven, seven and five pairs, with no supplied repeat measurements, independent reference-device calibration or acquisition metadata. The residual structure and changes under deletion are useful descriptive diagnostics, but cannot resolve normality, heteroscedasticity, repeatability or causality. No inferential tests, confidence intervals or claims of statistical significance are made.
+
+\textbf{Measurement error and physical interpretation.} Voltage is measured and rounded, while nominal reference settings are not verified actual positions. Errors in the predictor may bias inverse OLS estimates; forward calibration, weighted regression or errors-in-variables models would be defensible only given an appropriate noise model and uncertainty information. Missing measured gain, bridge wiring, polarity, excitation, pre-/post-zeroing readings, environmental conditions and reference uncertainty prevent a formal uncertainty budget. The negative beam slope is a property of the conditioned chain; its physical mechanism is not established. The protocol's sonar range is nominal, and the beam reference settings are not a verified operating range.
+
+\textbf{Influence and unresolved discrepancies.} The rotary endpoint and out-of-range sonar point substantially change slopes. Their deletion alters the loss minimised and may change the span over which a line is intended to be used. The recorded ultrasonic coefficients cannot be reconciled by the conditional rounding explanation alone. Neither a measurement error mechanism nor a definitive physical cause has been established. The raw rows and both sets of coefficients are retained; the original report's mixed VI RMSE and OLS $R^2$ are now explicitly model-labelled.
+
+\textbf{External validity.} The later checks in Table~\ref{tab:checks} are distinct records, but the rotary and ultrasonic nominal references also occur in their calibration samples. Their voltages, exact execution conditions and independent provenance are missing. Consequently these checks cannot evaluate the alternative OLS functions at measured predictors or establish generalisation. The beam's apparent zero errors reflect rounded values, not demonstrated accuracy or lack of uncertainty.
+
+A stronger follow-up design would collect repeated ascending and descending sweeps at each position, calibrate the reference instruments, log unrounded voltages, environmental conditions and DAQ settings, confirm gain and zeroing, resolve the sonar datum and nominal range, and reserve independent measurement sessions and previously unused reference positions for subsequent testing. A formal measurement-error model should follow, not precede, evidence of the uncertainty in each axis.
+
+\section{Conclusion}
+The principal findings are the influence of the rotary endpoint, the below-range ultrasonic observation and the unresolved ultrasonic VI coefficient discrepancy. The negative piezoresistive slope and high in-sample $R^2$ are well characterised numerically but cannot establish physical accuracy or repeatability. Restricted fits are informative sensitivity studies, not validated alternatives.
+
+The principal contribution is a transparent, reproducible computational re-analysis of experimental coursework. It preserves the original evidence, separates recorded models from new fits, makes numerical assumptions explicit and reports the limits of inference. Independent reference measurements and genuinely held-out acquisitions would be necessary to support stronger scientific conclusions.
+
+\newpage
+\section*{Reproducibility and attribution}
+The original source records are retained privately [6]. The repository includes the audited measurement projection, a SHA-256 manifest, Python modules, tests, executed notebook, tables and figures. The workflow is run with \texttt{python run\_all.py}. It was verified on Linux (CPython 3.12.16; explicit IPython fallback) and Windows (CPython 3.12.10; standard Jupyter kernel). The laboratory observations were collected collaboratively with fellow students; the original laboratory report and Excel workbook were completed individually by the author. Subsequent computational development, numerical checking and report editing were AI-assisted. The work is not independently peer-reviewed or institutionally endorsed.
+
+\section*{References}
+\small
+\begin{list}{\color{navy}\bfseries[\arabic{enumi}]}{\usecounter{enumi}\setlength{\leftmargin}{9mm}\setlength{\labelwidth}{7mm}\setlength{\labelsep}{2mm}\setlength{\itemsep}{8pt}\setlength{\parsep}{2pt}}
+\item Younes, Z. (2026). \textit{Measurements using sensors and the LabVIEW data acquisition system} [English translation of title]. MEM 222 -- Measurements of Mechanics I, Cyprus University of Technology. Unpublished laboratory report, 3 November 2026; experimental work dated 20 October 2026. \textit{Private source; report pp. 9--20 and 24--28 provide apparatus, results and provenance.}
+\item Cyprus University of Technology, Department of Mechanical Engineering and Materials Science and Engineering (2021). \textit{Measurements using sensors and the LabVIEW data acquisition system} [English translation of title]. MEM 222 laboratory instructions, 2021 edition. \textit{Supplied private protocol.} The protocol cites Quanser, \textit{Fundamentals of Mechatronic Sensors -- Using the Quanser Mechatronic Sensors Board for NI ELVIS III}; the Quanser manual was not independently supplied or consulted.
+\item Younes, Z. (2026). \textit{Companion calibration calculations and charts workbook}. Unpublished spreadsheet accompanying the MEM 222 report. \textit{Private source; secondary transcriptions and formula calculations, not a separate experiment.}
+\item NumPy Developers. \texttt{numpy.linalg.lstsq}. \textit{NumPy 2.3.5} software API used in the Phase II implementation (least-squares solver). \url{https://numpy.org/doc/2.3/reference/generated/numpy.linalg.lstsq.html}
+\item SciPy Developers. \texttt{scipy.stats.linregress}. \textit{SciPy 1.17.0} software API used in the Phase II implementation (linear regression cross-check). \url{https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.stats.linregress.html}
+\item Younes, Z., with AI assistance (2026). \textit{Experimental Sensor Characterisation \& Statistical Modelling: Phase I -- Data Integrity; Phase II -- Computational Analysis}. Private project archives. Phase I: immutable records, provenance, independent calculation audit and discrepancy register. Phase II: executable analytical workflow, numerical output tables, figures, test suite and methodology report.
+\end{list}
+\vspace{6pt}
+{\color{navy}\hrule height .4pt}
+\vspace{5pt}
+{\sffamily\bfseries\color{navy} Source and distribution note}\par
+This report contains analytical results and programmatically generated figures derived from the audited records. The original laboratory worksheets, screenshots, instructional illustrations and workbook are not reproduced; source files and exact locators remain private. The author reports instructor and fellow contributor permission to share this project. No additional reuse licence is granted.
+
+\end{document}

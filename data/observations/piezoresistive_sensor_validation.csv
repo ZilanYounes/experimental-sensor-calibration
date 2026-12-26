@@ -1,0 +1,3 @@
+observation_id,beam_position_cm,beam_position_indicated_cm,evidence_status
+piezoresistive_sensor-V01,-0.8,-0.8,transcription_only
+piezoresistive_sensor-V02,0.7,0.7,transcription_only
