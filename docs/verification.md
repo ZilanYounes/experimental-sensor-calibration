@@ -12,6 +12,6 @@ Local computational verification is recorded separately from scientific interpre
 | Input integrity (Windows) | 16 files, 19 calibration observations, 6 indication checks |
 | Independent numerical report checks (Windows) | 206 checks passed |
 | Prior calculation reconciliation (Windows) | 276/276 comparisons passed; 15 solver records |
-| GitHub Actions | Configured; remote execution not yet verified |
+| GitHub Actions | Passed on 26 December 2026 |
 
 The Windows run emitted a non-fatal zmq event-loop warning and completed successfully. These checks support numerical consistency and reproducibility on the tested environments; they do not establish instrument accuracy or validate the experimental design. The original source records and private audit materials are withheld. The report PDF is compiled separately from the Python workflow.

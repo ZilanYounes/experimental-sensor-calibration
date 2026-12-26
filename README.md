@@ -1,5 +1,7 @@
 # Experimental sensor calibration
 
+[![Numerical checks](https://github.com/ZilanYounes/experimental-sensor-calibration/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ZilanYounes/experimental-sensor-calibration/actions/workflows/checks.yml)
+
 An experimental characterisation of three sensor measurement chains, based on undergraduate laboratory coursework at Cyprus University of Technology. The computational extension independently verifies the inverse linear calibration relationships and examines how individual observations affect the fitted models. No new experiments were performed.
 
 ## Results
@@ -71,7 +73,7 @@ macOS has not been tested.
 - Report tables: `python -m sensor_analysis.report_assets`.
 - Report PDF: from `report/`, run `pdflatex -halt-on-error -interaction=nonstopmode report.tex` twice, using a configured TeX Live installation with Latin Modern, standard LaTeX and the packages listed in the [reproduction guide](docs/reproducibility.md).
 
-The workflow verifies data before reading them and again after running, generates all analysis tables and four figures, runs the test suite, executes the notebook and independently checks the report tables. PDF compilation is a separate step. The Linux workflow passed with the explicit `--ipython` fallback because the restricted host blocked standard Jupyter kernel startup. On Windows, the author ran the default workflow successfully, including all six notebook cells through a standard Jupyter kernel and all 33 unit tests. See [verification record](docs/verification.md). GitHub Actions is configured; remote CI has not yet been verified.
+The workflow verifies data before reading them and again after running, generates all analysis tables and four figures, runs the test suite, executes the notebook and independently checks the report tables. PDF compilation is a separate step. The Linux workflow passed with the explicit `--ipython` fallback because the restricted host blocked standard Jupyter kernel startup. On Windows, the author ran the default workflow successfully, including all six notebook cells through a standard Jupyter kernel and all 33 unit tests. See [verification record](docs/verification.md). The first GitHub Actions workflow passed successfully on 26 December 2026.
 
 ## Limitations
 
